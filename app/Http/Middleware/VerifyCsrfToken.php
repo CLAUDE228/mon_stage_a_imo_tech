@@ -12,6 +12,7 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        //
+        'admin/generate-bon-final/*',
+        'admin/generate-bon-final-simple/*',
     ];
 }

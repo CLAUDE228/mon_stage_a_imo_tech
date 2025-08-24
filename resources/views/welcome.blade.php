@@ -93,19 +93,19 @@
                 </div>
             </div>
             
-            <div class="col-lg-3 col-md-6 col-12" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="col-lg-3 col-md-6 col-12" data-aos="zoom-in" data-aos-delay="200">
                 <div class="stats-card">
-                    <div class="stats-number">{{ \App\Models\PortRequest::where('status', 'pending')->count() }}</div>
+                    <div class="stats-number">{{ \App\Models\PortRequest::where('status', 'en_attente')->count() }}</div>
                     <div class="stats-label">En Attente</div>
                 </div>
             </div>
             
             <div class="col-lg-3 col-md-6 col-12" data-aos="zoom-in" data-aos-delay="300">
                 <div class="stats-card">
-                    <div class="stats-number">{{ \App\Models\PortRequest::where('status', 'validated')->count() }}</div>
+                    <div class="stats-number">{{ \App\Models\PortRequest::where('status', 'valide')->count() }}</div>
                     <div class="stats-label">Validées</div>
-    </div>
-</div>
+                </div>
+            </div>
 
             <div class="col-lg-3 col-md-6 col-12" data-aos="zoom-in" data-aos-delay="400">
                 <div class="stats-card">

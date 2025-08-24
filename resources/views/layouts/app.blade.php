@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Port Autonome de Lomé - Gestion des Demandes')</title>
     
     <!-- Bootstrap CSS -->
@@ -13,6 +14,8 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    @yield('head')
     
     <style>
         :root {
@@ -587,6 +590,11 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('admin.statistics') }}">
                                     <i class="fas fa-chart-bar me-2"></i>Statistiques
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.map') }}">
+                                    <i class="fas fa-map-marked-alt me-2"></i>Carte
                                 </a>
                             </li>
                         @else

@@ -23,11 +23,18 @@ class PortRequest extends Model
         'operation_time',
         'observations',
         'passage_number',
+        'arrived_at',
+        'parking_number',
+        'parking_entry_time',
+        'parking_exit_time',
+        'admin_signature',
     ];
 
     protected $casts = [
         'operation_date' => 'date',
-        'operation_time' => 'datetime:H:i',
+        'arrived_at' => 'datetime',
+        'parking_entry_time' => 'datetime',
+        'parking_exit_time' => 'datetime',
     ];
 
     public function user()

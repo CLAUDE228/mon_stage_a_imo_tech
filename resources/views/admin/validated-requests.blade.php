@@ -89,14 +89,14 @@
                                                    class="btn btn-sm btn-outline-info">
                                                     <i class="fas fa-eye me-1"></i>Voir
                                                 </a>
-                                                <a href="{{ route('admin.generate-pdf', $request->id) }}" 
+                                                <a href="{{ route('admin.constituer-bon', $request->id) }}" 
                                                    class="btn btn-sm btn-outline-warning">
-                                                    <i class="fas fa-file-pdf me-1"></i>PDF
+                                                    <i class="fas fa-file-pdf me-1"></i>Constituer le bon
                                                 </a>
-                                                <form action="{{ route('admin.send-pdf', $request->id) }}" method="POST" class="d-inline">
+                                                <form action="{{ route('admin.send-bon-qr-signature-email', $request->id) }}" method="POST" class="d-inline">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-sm btn-outline-success" onclick="return confirm('Envoyer le bon PDF par email au client ?')">
-                                                        <i class="fas fa-envelope me-1"></i>Envoyer PDF par email
+                                                    <button type="submit" class="btn btn-sm btn-outline-success" onclick="return confirm('Envoyer le nouveau bon PDF QR/signature par email au client ?')">
+                                                        <i class="fas fa-envelope me-1"></i>Envoyer PDF QR/signature par email
                                                     </button>
                                                 </form>
                                             </div>

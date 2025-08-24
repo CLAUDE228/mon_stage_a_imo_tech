@@ -134,16 +134,15 @@
                             </div>
                             
                             <div class="col-md-6 mb-3">
-                                <label for="operation_time" class="form-label fw-bold">
-                                    <i class="fas fa-clock me-2"></i>Heure de l'opération *
+                                <label for="observations" class="form-label fw-bold">
+                                    <i class="fas fa-comment me-2"></i>Observations
                                 </label>
-                                <input type="time" 
-                                       class="form-control @error('operation_time') is-invalid @enderror" 
-                                       id="operation_time" 
-                                       name="operation_time" 
-                                       value="{{ old('operation_time') }}" 
-                                       required>
-                                @error('operation_time')
+                                <textarea class="form-control @error('observations') is-invalid @enderror" 
+                                          id="observations" 
+                                          name="observations" 
+                                          rows="3" 
+                                          placeholder="Observations supplémentaires (optionnel)">{{ old('observations') }}</textarea>
+                                @error('observations')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
@@ -151,27 +150,42 @@
                         
                         <div class="mb-4">
                             <label for="documents" class="form-label fw-bold">
-                                <i class="fas fa-file-pdf me-2"></i>Documents (PDF uniquement)
+                                <i class="fas fa-file-pdf me-2"></i>Documents (PDF uniquement) *
                             </label>
                             <input type="file" 
-                                   class="form-control @error('documents') is-invalid @enderror" 
+                                   class="form-control @error('documents') is-invalid @enderror @error('documents.*') is-invalid @enderror" 
                                    id="documents" 
                                    name="documents[]" 
                                    multiple 
-                                   accept=".pdf">
+                                   accept=".pdf"
+                                   required>
                             @error('documents')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            @error('documents.*')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                             <div class="form-text">
                                 <i class="fas fa-info-circle me-1"></i>
-                                Vous pouvez sélectionner plusieurs fichiers. Taille maximale: 2Mo par fichier.
+                                <strong>Obligatoire :</strong> Au moins un document PDF est requis. Vous pouvez sélectionner plusieurs fichiers. Taille maximale: 2Mo par fichier.
+                            </div>
+                        </div>
+                        
+                        <!-- Note sur les frais -->
+                        <div class="alert alert-info mb-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-info-circle me-3 fs-4"></i>
+                                <div>
+                                    <strong>Frais de traitement :</strong> 5 000 FCFA<br>
+                                    <small class="text-muted">Les frais seront facturés lors de la prochaine étape (paiement)</small>
+                                </div>
                             </div>
                         </div>
                         
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
-                                <i class="fas fa-paper-plane me-2"></i>
-                                Soumettre la demande
+                                <i class="fas fa-credit-card me-2"></i>
+                                Continuer vers le paiement
                             </button>
                             <a href="{{ route('client.dashboard') }}" class="btn btn-secondary">
                                 <i class="fas fa-arrow-left me-2"></i>

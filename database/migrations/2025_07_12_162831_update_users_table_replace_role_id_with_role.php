@@ -31,8 +31,3 @@ return new class extends Migration
         });
     }
 };
-
-            $table->foreignId('role_id')->after('email')->constrained();
-        });
-    }
-};

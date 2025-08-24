@@ -29,7 +29,12 @@ class User extends Authenticatable
      */
     public function setPasswordAttribute($value)
     {
-        $this->attributes['password'] = Hash::make($value);
+        // Ne pas hasher si c'est déjà hashé (vérifier la longueur et le format)
+        if (strlen($value) < 60 || !preg_match('/^\$2y\$/', $value)) {
+            $this->attributes['password'] = Hash::make($value);
+        } else {
+            $this->attributes['password'] = $value;
+        }
     }
 
     public function requests()

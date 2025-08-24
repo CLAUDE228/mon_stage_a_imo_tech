@@ -16,7 +16,7 @@
                         <a href="{{ route('admin.pending-requests') }}" class="btn-custom btn-primary-custom">
                             <i class="fas fa-arrow-left me-2"></i>Retour
                         </a>
-                        @if($request->status === 'pending')
+                        @if($request->status === 'en_attente')
                             <form method="POST" action="{{ route('admin.validate-request', $request->id) }}" class="d-inline">
                                 @csrf
                                 <button type="submit" class="btn-custom btn-success-custom">
@@ -24,7 +24,7 @@
                                 </button>
                             </form>
                         @endif
-                        @if($request->status === 'validated')
+                        @if($request->status === 'valide')
                             <a href="{{ route('admin.generate-pdf', $request->id) }}" class="btn-custom btn-warning-custom">
                                 <i class="fas fa-file-pdf me-2"></i>Générer PDF
                             </a>
@@ -66,7 +66,7 @@
                             <tr>
                                 <td><strong>Statut :</strong></td>
                                 <td>
-                                    @if($request->status === 'pending')
+                                    @if($request->status === 'en_attente')
                                         <span class="badge bg-warning">En attente</span>
                                     @else
                                         <span class="badge bg-success">Validée</span>
@@ -116,17 +116,15 @@
                     <div class="col-md-6">
                                 <table class="table table-borderless">
                                     <tr>
-                                        <td><strong>Date d'opération :</strong></td>
-                                        <td>{{ $request->operation_date }}</td>
+                                        <td><strong>Date de l'opération :</strong></td>
+                                        <td>{{ \Carbon\Carbon::parse($request->operation_date)->format('d/m/Y') }}</td>
                                     </tr>
-                                    <tr>
-                                        <td><strong>Heure d'opération :</strong></td>
-                                        <td>{{ $request->operation_time }}</td>
-                                    </tr>
+                                    @if($request->observations)
                                     <tr>
                                         <td><strong>Observations :</strong></td>
-                                        <td>{{ $request->observations ?: 'Aucune' }}</td>
+                                        <td>{{ $request->observations }}</td>
                                     </tr>
+                                    @endif
                                 </table>
                     </div>
                 </div>
@@ -242,9 +240,6 @@
                 <div class="row">
                     <div class="col-12">
                         <h4 class="fw-bold mb-3">Actions</h4>
-                        <a href="{{ route('admin.generate-pdf', $request->id) }}" class="btn-custom btn-warning-custom">
-                            <i class="fas fa-file-pdf me-2"></i>Générer le bon de passage
-                        </a>
                     </div>
                     </div>
                 @endif

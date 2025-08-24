@@ -146,12 +146,13 @@
                     </div>
                     
                             <div class="col-lg-6 col-md-12 mb-3">
-                                <label for="operation_time" class="form-label fw-bold">
-                                    <i class="fas fa-clock me-2"></i>Heure de l'opération *
+                                <label for="observations" class="form-label fw-bold">
+                                    <i class="fas fa-comment me-2"></i>Observations
                                 </label>
-                                <input type="time" class="form-control @error('operation_time') is-invalid @enderror" 
-                                       id="operation_time" name="operation_time" value="{{ old('operation_time') }}" required>
-                                @error('operation_time')
+                                <textarea class="form-control @error('observations') is-invalid @enderror" 
+                                          id="observations" name="observations" rows="3" 
+                                          placeholder="Observations supplémentaires (optionnel)">{{ old('observations') }}</textarea>
+                                @error('observations')
                                     <div class="invalid-feedback">
                                         <i class="fas fa-exclamation-circle me-1"></i>{{ $message }}
                                     </div>
@@ -161,10 +162,10 @@
                         
                         <div class="mb-4">
                             <label for="documents" class="form-label fw-bold">
-                                <i class="fas fa-file-pdf me-2"></i>Documents (PDF uniquement)
+                                <i class="fas fa-file-pdf me-2"></i>Documents (PDF uniquement) *
                             </label>
                             <input type="file" class="form-control @error('documents') is-invalid @enderror @error('documents.*') is-invalid @enderror" 
-                                   id="documents" name="documents[]" multiple accept=".pdf">
+                                   id="documents" name="documents[]" multiple accept=".pdf" required>
                         @error('documents')
                                 <div class="invalid-feedback">
                                     <i class="fas fa-exclamation-circle me-1"></i>{{ $message }}
@@ -177,7 +178,7 @@
                         @enderror
                             <div class="form-text">
                                 <i class="fas fa-info-circle me-1"></i>
-                                Vous pouvez sélectionner plusieurs fichiers. Taille maximale: 2Mo par fichier.
+                                <strong>Obligatoire :</strong> Au moins un document PDF est requis. Vous pouvez sélectionner plusieurs fichiers. Taille maximale: 2Mo par fichier.
                             </div>
                     </div>
                     

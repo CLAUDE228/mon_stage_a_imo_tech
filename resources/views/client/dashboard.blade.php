@@ -68,6 +68,68 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         @endif
+
+        <!-- Messages de confirmation après paiement et soumission -->
+        @if(session('payment_success') || session('request_submitted') || session('documents_attached') || session('processing_status') || session('notification_email') || session('new_request_ready'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert" style="border-left: 5px solid #28a745;">
+                <div class="d-flex align-items-start">
+                    <i class="fas fa-check-circle me-3 fs-4 text-success"></i>
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-3">🎉 Confirmation de paiement et soumission</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                @if(session('payment_success'))
+                                    <div class="mb-2">
+                                        <i class="fas fa-credit-card me-2 text-success"></i>
+                                        <strong>{{ session('payment_success') }}</strong>
+                                    </div>
+                                @endif
+                                @if(session('request_submitted'))
+                                    <div class="mb-2">
+                                        <i class="fas fa-file-alt me-2 text-success"></i>
+                                        <strong>{{ session('request_submitted') }}</strong>
+                                    </div>
+                                @endif
+                                @if(session('documents_attached'))
+                                    <div class="mb-2">
+                                        <i class="fas fa-paperclip me-2 text-success"></i>
+                                        <strong>{{ session('documents_attached') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="col-md-6">
+                                @if(session('processing_status'))
+                                    <div class="mb-2">
+                                        <i class="fas fa-clock me-2 text-warning"></i>
+                                        <strong>{{ session('processing_status') }}</strong>
+                                    </div>
+                                @endif
+                                @if(session('notification_email'))
+                                    <div class="mb-2">
+                                        <i class="fas fa-envelope me-2 text-info"></i>
+                                        <strong>{{ session('notification_email') }}</strong>
+                                    </div>
+                                @endif
+                                @if(session('new_request_ready'))
+                                    <div class="mb-2">
+                                        <i class="fas fa-plus-circle me-2 text-primary"></i>
+                                        <strong>{{ session('new_request_ready') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <hr class="my-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Votre demande a été enregistrée dans notre système
+                            </small>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
     </div>
 </section>
 

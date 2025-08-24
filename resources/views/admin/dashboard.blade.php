@@ -104,7 +104,7 @@
         </div>
         
         <div class="row g-4">
-            <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-lg-3 col-md-6 col-12" data-aos="fade-up" data-aos-delay="100">
                 <div class="card-custom h-100 p-4 text-center">
                     <div class="mb-3">
                         <i class="fas fa-clock fa-3x text-warning"></i>
@@ -117,7 +117,7 @@
                 </div>
             </div>
             
-            <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-3 col-md-6 col-12" data-aos="fade-up" data-aos-delay="200">
                 <div class="card-custom h-100 p-4 text-center">
                     <div class="mb-3">
                         <i class="fas fa-check-circle fa-3x text-success"></i>
@@ -130,7 +130,7 @@
                 </div>
             </div>
             
-            <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-lg-3 col-md-6 col-12" data-aos="fade-up" data-aos-delay="300">
                 <div class="card-custom h-100 p-4 text-center">
                     <div class="mb-3">
                         <i class="fas fa-chart-line fa-3x text-primary"></i>
@@ -142,6 +142,21 @@
                     </a>
                 </div>
             </div>
+            
+            <div class="col-lg-3 col-md-6 col-12" data-aos="fade-up" data-aos-delay="400">
+                <div class="card-custom h-100 p-4 text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-qrcode fa-3x text-info"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Scan QR Code</h4>
+                    <p class="text-muted mb-4">Scanner les QR codes des camions à l'entrée du port pour confirmer les arrivées.</p>
+                    <a href="{{ route('admin.scan-qr') }}" class="btn-custom btn-info-custom">
+                        <i class="fas fa-camera me-2"></i>Scanner QR
+                    </a>
+                </div>
+            </div>
+            
+
         </div>
     </div>
 </section>
@@ -224,6 +239,8 @@
         </div>
     </div>
 </section>
+
+
 
 <!-- System Information -->
 <section class="py-5">

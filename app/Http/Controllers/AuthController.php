@@ -26,7 +26,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             $user = Auth::user();
-            if ($user->role && $user->role->name === 'admin') {
+            if ($user->role === 'admin') {
                 return redirect()->route('admin.dashboard');
             } else {
                 return redirect()->route('client.dashboard');
@@ -96,10 +96,9 @@ class AuthController extends Controller
                 'user_id' => $user->id,
                 'user_name' => $user->name,
                 'user_email' => $user->email,
-                'user_role_id' => $user->role_id,
-                'user_role' => $user->role ? $user->role->name : 'Aucun rôle',
-                'is_admin' => $user->role && $user->role->name === 'admin',
-                'is_client' => $user->role && $user->role->name === 'client',
+                'user_role' => $user->role,
+                'is_admin' => $user->role === 'admin',
+                'is_client' => $user->role === 'client',
             ];
         } else {
             $diagnostics['user_info'] = 'Aucun utilisateur connecté';
